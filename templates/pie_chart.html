@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Expense Chart{% endblock %}
+{% block content %}
+<h2>Expense Distribution</h2>
+<canvas id="pieChart" width="400" height="300"></canvas>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch('{{ url_for("chart_data") }}')
+  .then(r=>r.json())
+  .then(data=>{
+    const labels = Object.keys(data);
+    const values = Object.values(data);
+    new Chart(document.getElementById('pieChart'),{
+      type:'pie',
+      data:{ labels, datasets:[{ data: values }] },
+      options:{ responsive:true }
+    });
+  });
+</script>
+{% endblock %}

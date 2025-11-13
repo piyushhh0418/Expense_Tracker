@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Add Expense{% endblock %}
+{% block content %}
+<h2>Add Expense</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Category</label>
+    <select name="category" class="form-select">
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Bills</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Amount</label>
+    <input name="amount" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Comments</label>
+    <textarea name="comments" class="form-control"></textarea>
+  </div>
+  <button class="btn btn-success" type="submit">Add</button>
+  <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}
